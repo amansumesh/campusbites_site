@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusBites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="screen" id="loginScreen">
+      <div class="login-wrap">
+        <div class="steam-logo">♨</div>
+        <h1>Welcome to CampusBites</h1>
+        <p>Sign in with your student credentials</p>
+        <label>REGISTRATION NUMBER</label>
+        <input id="regNo" placeholder="e.g. 22BCE1234" />
+        <label>4-DIGIT PIN</label>
+        <div class="pin-wrap">
+          <input id="pin" type="password" maxlength="4" placeholder="•  •  •  •" />
+          <button class="show-btn" onclick="togglePin()">Show</button>
+        </div>
+        <div class="pin-dots"><span></span><span></span><span></span><span></span></div>
+        <div class="forgot">Forgot PIN?</div>
+        <button class="primary wide" onclick="showApp('home')">Sign In</button>
+        <p class="register">New student? <b>Register Here</b></p>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="appScreen">
+      <div class="topbar">
+        <div class="brand">♨ CampusBites</div>
+        <div>
+          <small>Good afternoon 👋</small>
+          <strong>Hey, Aman!</strong>
+        </div>
+        <div class="top-actions">
+          <button class="light-toggle">☼ &nbsp; Light</button>
+          <button class="avatar">AM</button>
+        </div>
+      </div>
+
+      <div class="view" id="home">
+        <div class="search">⌕ <span>Search biryani, samosa, chai...</span></div>
+        <div class="crowd-card">
+          <small>CANTEEN CROWD</small>
+          <h2><i></i> Moderate</h2>
+          <b>Approx. 10–15 min wait</b>
+          <hr>
+          <div class="crowd-row">
+            <span>Recommended Pickup<br><strong>12:15 PM – 12:30 PM</strong></span>
+            <button onclick="showView('menu')">View Menu →</button>
+          </div>
+        </div>
+        <div class="active-card">
+          <div class="active-head"><span>● ACTIVE ORDER</span><small>Token</small></div>
+          <small>Order #CB-20242</small>
+          <h3>Preparing your order... <b>A24</b></h3>
+          <button class="outline wide" onclick="showView('track')">Track Order</button>
+        </div>
+        <h3 class="section-title">Categories</h3>
+        <div class="categories">
+          <div>🍛<span>Meals</span></div><div>🌮<span>Snacks</span></div>
+          <div>🥤<span>Drinks</span></div><div>🍰<span>Desserts</span></div>
+        </div>
+        <h3 class="section-title">🔥 Popular Today <a onclick="showView('menu')">See all</a></h3>
+      </div>
+
+      <div class="view hidden" id="menu">
+        <div class="page-title"><button onclick="showView('home')">‹</button><h1>Menu</h1><div class="cart-bubble">🛒<em id="cartCount">1</em></div></div>
+        <div class="search">⌕ <span>Search dishes...</span></div>
+        <div class="chips"><button class="active">All</button><button>Meals</button><button>Snacks</button><button>Drinks</button><button>Desserts</button></div>
+        <div class="food-grid">
+          <article class="food-card">
+            <div class="food-img"><img src="assets/biryani.jpg"><span>🔥 Best Seller</span></div>
+            <div class="food-info"><h3>Chicken Biryani</h3><p>Aromatic basmati rice layered with spiced chicken,...</p><strong>₹85</strong><button onclick="addToCart()">+ Add</button></div>
+          </article>
+          <article class="food-card">
+            <div class="food-img"><img src="assets/paneer.jpg"></div>
+            <div class="food-info"><h3>Paneer Butter Masala</h3><p>Soft paneer cubes in a rich, creamy tomato-cashew...</p><strong>₹75</strong><button onclick="addToCart()">+ Add</button></div>
+          </article>
+          <article class="food-card">
+            <div class="food-img"><img src="assets/thali.jpg"><span>⚡ Quick Prep</span></div>
+            <div class="food-info"><h3>Dal Thali</h3><p>Yellow dal, sabzi, rice, two rotis, pickle & papad – full...</p><strong>₹60</strong><button onclick="addToCart()">+ Add</button></div>
+          </article>
+          <article class="food-card">
+            <div class="food-img"><img src="assets/dosa.jpg"></div>
+            <div class="food-info"><h3>Masala Dosa</h3><p>Crispy rice crepe stuffed with spiced potato filling, served...</p><strong>₹55</strong><button onclick="addToCart()">+ Add</button></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="view hidden" id="cart">
+        <div class="page-title"><button onclick="showView('menu')">‹</button><h1>Your Cart</h1><small>1 item</small></div>
+        <div class="cart-item">
+          <img src="assets/thali.jpg"><div><h3>Dal Thali</h3><strong>₹60</strong></div>
+          <div class="qty"><button>−</button><b>1</b><button>+</button></div>
+        </div>
+        <div class="bill">
+          <p><span>Subtotal</span><b>₹60</b></p>
+          <p><span>Service fee</span><b>₹5</b></p><hr>
+          <h3><span>Total</span><strong>₹65</strong></h3>
+        </div>
+        <div class="bottom-actions">
+          <button class="primary wide" onclick="showView('pickup')">Choose Pickup Slot →</button>
+          <button class="secondary wide" onclick="showView('menu')">Continue Shopping</button>
+        </div>
+      </div>
+
+      <div class="view hidden" id="pickup">
+        <div class="page-title"><button onclick="showView('cart')">‹</button><h1>Choose Pickup Slot</h1></div>
+        <div class="status-alert"><b>● &nbsp; CURRENT STATUS</b><h2>High Crowd</h2><p>Estimated wait: <strong>15–20 minutes</strong></p></div>
+        <div class="recommended"><small>✨ RECOMMENDED FOR YOU</small><h2>12:15 – 12:30</h2><p>Lower expected crowd during this period.</p><u>Why this slot?</u></div>
+        <small class="muted-title">ALL SLOTS</small>
+        <div class="slots">
+          <button><b>12:00 – 12:15</b><span>Available</span></button>
+          <button class="selected"><b>12:15 – 12:30</b><span>⭐ Recommended</span><small>✓ Selected</small></button>
+          <button><b>12:30 – 12:45</b><span>Almost Full</span></button>
+          <button class="disabled"><b>12:45 – 1:00</b><span>Full</span></button>
+        </div>
+        <button class="primary wide" onclick="showView('confirm')">Confirm Pickup Slot →</button>
+      </div>
+
+      <div class="view hidden" id="confirm">
+        <div class="confirm-head"><div class="success">✓</div><h1>Order Confirmed!</h1><p>Your order has been placed successfully.</p></div>
+        <div class="token-card"><small>YOUR TOKEN</small><strong>A24</strong><p>Show this at the counter</p><div class="mini-details"><span>ORDER ID<br><b>#CB-20242</b></span><span>PREP TIME<br><b>~12 min</b></span></div></div>
+        <div class="location-card"><p>⌖ &nbsp; Pickup Location</p><b>Central Canteen, Level 1</b><p>◷ &nbsp; Pickup Slot</p><b>12:15 PM – 12:30 PM</b><hr><h3>Total <strong>₹65</strong></h3></div>
+        <button class="primary wide" onclick="showView('track')">Track Order →</button>
+      </div>
+
+      <div class="view hidden" id="track">
+        <div class="page-title"><button onclick="showView('home')">‹</button><h1>Track Order</h1></div>
+        <div class="token-strip"><div><small>Your Token</small><strong>A24</strong></div><div><small>Order</small><b>#CB-20242</b><small>Est. ready</small><b>~10 min</b></div></div>
+        <div class="timeline">
+          <small>ORDER STATUS</small>
+          <div class="step done"><i>✓</i><div><b>Order Placed</b></div></div>
+          <div class="step current"><i>•</i><div><b>Preparing</b><small>Preparing your order...</small></div></div>
+          <div class="step"><i></i><div>Ready for Pickup</div></div>
+          <div class="step"><i></i><div>Collected</div></div>
+        </div>
+        <div class="location-card"><p>⌖ &nbsp; Pickup Location</p><b>Central Canteen, Level 1</b><p>Pickup Slot: <b>12:15 PM – 12:30 PM</b></p></div>
+      </div>
+    </section>
+
+    <nav class="bottom-nav" id="bottomNav">
+      <button onclick="showView('home')" data-view="home">⌂<span>Home</span></button>
+      <button onclick="showView('menu')" data-view="menu">◉<span>Menu</span></button>
+      <button onclick="showView('cart')" data-view="cart">▣<span>Orders</span></button>
+      <button onclick="showView('home')" data-view="profile">♙<span>Profile</span></button>
+    </nav>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
